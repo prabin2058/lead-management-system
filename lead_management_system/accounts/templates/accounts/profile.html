@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+{% load static %}
+<link href="{% static 'css/dist/styles.css' %}" rel="stylesheet">
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3 class="mb-3">Your Profile</h3>
+    <ul class="list-unstyled">
+      <li><strong>Username:</strong> {{ user.username }}</li>
+      <li><strong>Name:</strong> {{ user.first_name }} {{ user.last_name }}</li>
+      <li><strong>Email:</strong> {{ user.email }}</li>
+      <li><strong>Phone:</strong> {{ user.phone }}</li>
+      <li><strong>Role:</strong> {{ user.get_role_display }}</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
